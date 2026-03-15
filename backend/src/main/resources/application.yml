@@ -1,0 +1,80 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: smart-hospital-api
+
+  # Database Configuration
+  datasource:
+    url: jdbc:mysql://localhost:3306/hospital_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: Chaitanya@2004
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # JPA / Hibernate
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+  # Redis Configuration
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 60000
+
+  # Mail Configuration (SendGrid / SMTP)
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME:your-email@gmail.com}
+    password: ${MAIL_PASSWORD:your-app-password}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+  # File Upload
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# JWT Configuration
+jwt:
+  secret: ${JWT_SECRET:myVerySecretKeyThatShouldBeAtLeast256BitsLongForHS256Algorithm2024Hospital}
+  expiration: 86400000  # 24 hours in ms
+  refresh-expiration: 604800000  # 7 days in ms
+
+# Application Custom Properties
+app:
+  cors:
+    allowed-origins: http://localhost:5173,http://localhost:3000
+  
+  # Twilio SMS Configuration
+  twilio:
+    account-sid: ${TWILIO_ACCOUNT_SID:your-account-sid}
+    auth-token: ${TWILIO_AUTH_TOKEN:your-auth-token}
+    phone-number: ${TWILIO_PHONE:+1234567890}
+
+  # Stripe Payment Configuration
+  stripe:
+    secret-key: ${STRIPE_SECRET_KEY:sk_test_your_key}
+    public-key: ${STRIPE_PUBLIC_KEY:pk_test_your_key}
+    webhook-secret: ${STRIPE_WEBHOOK_SECRET:whsec_your_secret}
+
+# Logging
+logging:
+  level:
+    com.hospital: DEBUG
+    org.springframework.security: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
